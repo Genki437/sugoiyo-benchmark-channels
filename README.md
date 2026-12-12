@@ -3,7 +3,7 @@
 日本すごいよチャンネルが参考にする競合・ベンチマークチャンネルの一覧ページ。
 
 - 見るURL: https://genki437.github.io/sugoiyo-benchmark-channels/
-- 中身の正本: `data.json`（このリポジトリ）。`index.html` は data.json を読んで表示するだけ。
+- 中身の正本: `data.json`（チャンネル一覧）と `thumb_types.json`（伸びたサムネの型。ページの「伸びたサムネの型」タブ、`#thumbs`）。`index.html` はこの2つを読んで表示するだけ。
 
 ## 書き換え方（人でも、どのAIでも）
 
@@ -31,3 +31,8 @@ GitHub の画面で `data.json` を開き、鉛筆ボタンで直して「Commit
 | `top` | 伸びた動画（`views`・`title`・`url`）の配列。3本程度 | |
 
 数字は観測した日を `why` などに書いておくと後で比べやすい。
+
+## thumb_types.json の書式（伸びたサムネの型）
+
+`summary`（要点の文の配列）、`note`（数字の取得日など）、`types`（型の配列）。型1件は `key`・`name`・`desc`（作り）・`material`（使える題材）・`hide`（隠すもの）・`videos`。動画1件は `url`・`title`・`channel`・`views`・`subs`・`ratio`（再生数÷登録者数）・`why`（伸びた理由）。
+元の分析は日本すごいよのリポジトリの `docs/knowledge/references/thumb_survey/`。型を足したら、そちらの thumbnail-title スキルの「サムネの型カタログ」にも反映する。
